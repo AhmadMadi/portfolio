@@ -1,0 +1,115 @@
+---
+import FlowLayout from "../../layouts/FlowLayout.astro";
+
+const projects = [
+  {
+    href: "/work/washmen",
+    slug: "washmen",
+    accent: "#8f9dff",
+    label: "Washmen",
+    kind: "Internal platform · Applied AI",
+    title: "The system ops runs on",
+    blurb:
+      "Six years on one internal platform — the automation and services underneath it, a rebuild with no downtime, support calls that summarize themselves, and an agent I built to migrate the interface screen by screen.",
+    metrics: [
+      { value: "75×", unit: "", label: "faster critical API" },
+      { value: "56", unit: "", label: "screens migrated" },
+      { value: "$1.60", unit: "/day", label: "to summarize it all" },
+    ],
+  },
+  {
+    href: "/work/simmra",
+    slug: "simmra",
+    accent: "#db7b52",
+    label: "Simmra",
+    kind: "Independent · Mobile app",
+    title: "A recipe app for home cooks",
+    blurb:
+      "Most people keep their recipes in screenshots and open tabs. Simmra puts them in one library you can search, scale, and actually cook from. I designed, built, and shipped it myself.",
+    metrics: [
+      { value: "2", unit: "", label: "platforms" },
+      { value: "12", unit: "", label: "languages" },
+      { value: "1", unit: "", label: "person" },
+    ],
+  },
+];
+---
+
+<FlowLayout
+  title="Work – Ahmad Madi"
+  step={3}
+  total={5}
+  backHref="/about"
+  nextHref="/skills"
+>
+  <section class="space-y-10">
+    <header class="space-y-4">
+      <p class="eyebrow">02 — Work</p>
+      <h1
+        class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-5xl"
+      >
+        Selected work
+      </h1>
+      <p class="max-w-2xl leading-relaxed text-paper-400">
+        Two of them. Open either one for the long version.
+      </p>
+    </header>
+
+    <div class="divide-y divide-ink-800 border-y border-ink-800">
+      {
+        projects.map((p) => (
+          <a
+            href={p.href}
+            transition:name={`project-${p.slug}`}
+            style={`--project-accent: ${p.accent}`}
+            class="group block py-8"
+          >
+            <div class="flex items-start justify-between gap-6">
+              <div class="min-w-0 space-y-3">
+                <p class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                  {p.label} · {p.kind}
+                </p>
+                <h2
+                  class="font-display text-2xl font-medium tracking-tight text-paper-100 transition-colors duration-300 group-hover:text-[var(--project-accent)] sm:text-3xl"
+                >
+                  {p.title}
+                </h2>
+                <p class="max-w-xl text-sm leading-relaxed text-paper-400">
+                  {p.blurb}
+                </p>
+              </div>
+
+              <span class="mt-1 shrink-0 text-paper-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--project-accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            {/* Numbers carry the visual weight, so a skimmer gets the point
+                without opening the detail page. */}
+            <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+              {p.metrics.map((m) => (
+                <div>
+                  <dd class="font-display text-2xl font-medium tracking-tight text-paper-100 sm:text-3xl">
+                    {m.value}
+                    <span class="text-base text-paper-500 sm:text-lg">{m.unit}</span>
+                  </dd>
+                  <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                    {m.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</FlowLayout>

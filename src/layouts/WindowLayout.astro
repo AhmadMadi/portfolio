@@ -1,0 +1,99 @@
+---
+import "../styles/global.css";
+import BaseHead from "../components/BaseHead.astro";
+import { ClientRouter } from "astro:transitions";
+
+// A project "window": a full-screen takeover. The site header and the flow
+// footer are deliberately absent — while this is open you're inside the
+// project, and the only way out is ✕ / Esc / browser back.
+// `accent` is the project's own brand colour, raised in luminance where the
+// real one can't clear WCAG AA on this near-black canvas (Washmen's #4d65ff
+// lands at 4.35:1; the lightened hue is 7.95:1).
+const {
+  title,
+  slug,
+  accent = "var(--color-accent)",
+  closeHref = "/work",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} />
+  </head>
+
+  <body
+    class="min-h-screen bg-ink-950 text-paper-100 antialiased"
+    data-close={closeHref}
+  >
+    <ClientRouter />
+
+    {/* Shares its transition name with the card on /work, so the card grows
+        into this window instead of the page simply swapping. */}
+    <div
+      transition:name={`project-${slug}`}
+      data-project={slug}
+      style={`--project-accent: ${accent}`}
+      class="min-h-screen"
+    >
+      {/* Brand strip — the clearest signal that you're inside a project. */}
+      <div
+        class="fixed inset-x-0 top-0 z-50 h-0.5 bg-[var(--project-accent)]"
+        aria-hidden="true"
+      >
+      </div>
+
+      <a
+        href={closeHref}
+        aria-label="Close project"
+        class="group fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-ink-800 bg-ink-950/70 text-paper-400 backdrop-blur-xl transition-colors duration-300 hover:border-ink-700 hover:bg-ink-850 hover:text-[var(--project-accent)] sm:right-6 sm:top-6"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="m4 4 8 8M12 4l-8 8"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"></path>
+        </svg>
+      </a>
+
+      <main class="mx-auto w-full max-w-3xl px-5 pt-20 pb-24 sm:pt-24">
+        <slot />
+      </main>
+
+      <a
+        href={closeHref}
+        class="block pb-8 text-center font-mono text-[0.7rem] uppercase tracking-wide text-paper-600 transition-colors duration-300 hover:text-[var(--project-accent)]"
+      >
+        Close · Esc
+      </a>
+    </div>
+
+    <!-- Esc closes the window. Guarded: re-runs after every client-side swap. -->
+    <script is:inline>
+      (() => {
+        if (window.__windowInit) return;
+        window.__windowInit = true;
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+
+          const t = e.target;
+          if (
+            t &&
+            (t.tagName === "INPUT" ||
+              t.tagName === "TEXTAREA" ||
+              t.isContentEditable)
+          ) {
+            return;
+          }
+
+          // Only set on window pages, so this is inert everywhere else.
+          const close = document.body.dataset.close;
+          if (close) window.location.href = close;
+        });
+      })();
+    </script>
+  </body>
+</html>

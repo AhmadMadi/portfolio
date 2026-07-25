@@ -1,0 +1,152 @@
+---
+import WindowLayout from "../../layouts/WindowLayout.astro";
+
+const metrics = [
+  { value: "75×", unit: "", label: "faster critical API" },
+  { value: "56", unit: "", label: "screens migrated" },
+  { value: "6k", unit: "/mo", label: "calls summarized" },
+  { value: "$1.60", unit: "/day", label: "inference cost" },
+];
+
+const chapters = [
+  {
+    n: "01",
+    title: "The platform underneath",
+    stack: "AWS Lambda · ECS · DynamoDB · PostgreSQL · Redshift · Algolia",
+    body: [
+      "Before any of the interface work, the thing had to hold. Most of my first years here went into the parts nobody demos: event-driven automation in Lambda that took manual steps out of the operations day, and the backend services behind the analytics several business units now open every morning.",
+      "The one I'm proudest of is completely unglamorous. A critical API was failing ECS health checks and dragging real-time processing down with it. I took it apart and got it 75 times faster, and the health failures stopped.",
+      "Around that sits an audit logging system — Lambda, DynamoDB, PostgreSQL — that tracks data changes for compliance, and a sync service that keeps search indexing near-real-time through Lambda and Algolia.",
+    ],
+  },
+  {
+    n: "02",
+    title: "Rebuilding the dashboard",
+    stack: "React · TypeScript · Backend APIs · AWS",
+    body: [
+      "The operations tooling had grown the way internal tools usually do — fast, in every direction, by whoever needed something that week. Parts of it were still PHP and jQuery. It was slow to use and worse to maintain, and it sat directly between the company and its customers.",
+      "I moved those modules to React and TypeScript and rebuilt the whole thing as a proper API-driven system, then moved the team across without taking anything down. Nobody had a bad shift because of the migration, which was the only acceptance criterion that really mattered.",
+    ],
+  },
+  {
+    n: "03",
+    title: "Teaching it to summarize itself",
+    stack: "AWS Bedrock · Amazon Nova Lite · AssemblyAI",
+    body: [
+      "Support conversations arrive in two shapes: recorded phone calls and chat threads. Either way, the useful part — what the customer wanted, what we told them, what happens next — was locked inside them, and CX rebuilt that context by hand every time they opened a customer.",
+      "Now it summarizes itself. AssemblyAI transcribes the call audio, Amazon Nova Lite on Bedrock writes the summary, and it lands on the customer's timeline with the recording playable right there. Agents can roll several conversations into one summary when a case drags on across calls.",
+      "It runs across roughly 6,000 calls and several thousand chats a month for about $1.60 a day. Picking a small, cheap model and keeping the prompt tight mattered more than picking a clever one.",
+    ],
+  },
+  {
+    n: "04",
+    title: "A factory for the migration",
+    stack: "Claude Code · Playwright · shadcn/ui · Tailwind",
+    body: [
+      "The dashboard was carrying four UI stacks at once. Migrating it by hand would have taken most of a year, so I built the thing that does the migrating instead — a work queue, a written playbook the agent follows screen by screen, and around fifteen mechanical gates it has to get green before anything ships.",
+      "The gates are the whole idea. Accessibility, visual hierarchy, scroll and overflow behavior, conformance against the design prototype, and a scope check that fails the run outright if it touched a file it had no business touching. An agent that can't prove it stayed inside the lines doesn't get to open a pull request.",
+      "It never merges its own work — every screen goes to a human for visual review, the diff stays additive, and rolling back is a one-line route change. That's what made it something the team would accept rather than something they'd have to trust.",
+      "56 screens have gone through it. Work that used to take days a screen now takes under an hour, and because every run writes what it learned back into the playbook, the later screens came through review without an escaped UI bug.",
+    ],
+  },
+];
+---
+
+<WindowLayout
+  title="Washmen – Ahmad Madi"
+  slug="washmen"
+  accent="#8f9dff"
+>
+  <article class="space-y-14">
+    <header class="space-y-6">
+      <p class="eyebrow">Washmen · Internal platform</p>
+
+      <h1
+        class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-6xl"
+      >
+        The system ops<br />
+        <span class="text-paper-400">runs on</span>
+      </h1>
+
+      <p class="max-w-2xl text-[1.05rem] leading-relaxed text-paper-200">
+        Since 2019, one internal platform: the automation and services
+        underneath it, the rebuild on top, the AI that reads its support
+        conversations, and the agent that migrated its interface out from under
+        four competing UI stacks.
+      </p>
+
+      <p class="max-w-2xl leading-relaxed text-paper-500">
+        I'm a Senior Software Engineer at Washmen, working remotely. The
+        dashboard isn't public — this is the part I can talk about.
+      </p>
+    </header>
+
+    <!-- Without screenshots, the numbers are the visual. -->
+    <dl
+      class="grid gap-px overflow-hidden rounded-2xl border border-ink-800 bg-ink-800 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      {
+        metrics.map((m) => (
+          <div class="bg-ink-950 p-5">
+            <dd class="font-display text-3xl font-medium tracking-tight text-paper-100">
+              {m.value}
+              <span class="text-lg text-paper-500">{m.unit}</span>
+            </dd>
+            <dt class="mt-1.5 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+              {m.label}
+            </dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="space-y-12">
+      {
+        chapters.map((c) => (
+          <section class="rule-top pt-6">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-[0.7rem] text-[var(--project-accent)]">{c.n}</span>
+              <h2 class="font-display text-2xl font-medium tracking-tight text-paper-100">
+                {c.title}
+              </h2>
+            </div>
+
+            <p class="mt-2 font-mono text-[0.72rem] tracking-wide text-paper-600">
+              {c.stack}
+            </p>
+
+            <div class="mt-5 max-w-2xl space-y-4">
+              {c.body.map((p) => (
+                <p class="leading-relaxed text-paper-400">{p}</p>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="rule-top flex flex-wrap items-center gap-4 pt-6">
+      <a
+        href="https://washmen.com"
+        target="_blank"
+        rel="noreferrer"
+        class="group inline-flex items-center gap-2 rounded-full border border-ink-700 px-5 py-2.5 text-sm text-paper-100 transition-colors duration-300 hover:bg-ink-850"
+      >
+        Washmen
+        <svg
+          class="h-3.5 w-3.5 text-paper-500 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--project-accent)]"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 11 11 5m0 0H6m5 0v5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </article>
+</WindowLayout>

@@ -13,15 +13,23 @@ import FlowLayout from "../layouts/FlowLayout.astro";
     <header class="space-y-4">
       <p class="eyebrow">01 — About</p>
       <h1
-        class="font-display text-4xl font-medium tracking-tight text-paper-100"
+        class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-5xl"
       >
         The short version.
       </h1>
       <p class="max-w-2xl text-[1.05rem] leading-relaxed text-paper-300">
-        I've spent about five years building and running cloud systems other
-        people depend on. Internal tools, backend services, the kind of
-        infrastructure that only gets noticed when it breaks. My job is to make
-        sure it doesn't.
+        Since 2019 I've been building and running cloud systems other people
+        depend on. Internal tools, backend services, the kind of infrastructure
+        that only gets noticed when it breaks. My job is to make sure it
+        doesn't.
+      </p>
+      <p class="max-w-2xl leading-relaxed text-paper-500">
+        This past year a lot of that has been applied AI, in two directions:
+        summarization pipelines running against real customer conversations,
+        and an agent harness that carried 56 screens of UI migration I'd
+        otherwise still be doing by hand. Same job as always, really — make it
+        reliable, keep it cheap, don't break the thing people are already
+        using.
       </p>
       <p class="max-w-2xl leading-relaxed text-paper-500">
         I care about the boring parts done well. Clear APIs. Automation that
@@ -33,6 +41,10 @@ import FlowLayout from "../layouts/FlowLayout.astro";
       <div class="space-y-3">
         <h2 class="text-sm font-semibold text-paper-200">What I'm good at</h2>
         <ul class="space-y-2.5 text-sm text-paper-400">
+          <li class="flex gap-3">
+            <span class="mt-2 h-px w-3 shrink-0 bg-accent"></span>
+            Putting LLMs into systems that already have users
+          </li>
           <li class="flex gap-3">
             <span class="mt-2 h-px w-3 shrink-0 bg-accent"></span>
             Backend APIs and services built to scale
@@ -71,6 +83,10 @@ import FlowLayout from "../layouts/FlowLayout.astro";
             <span class="mt-2 h-px w-3 shrink-0 bg-ink-700"></span>
             Safe beats clever
           </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-px w-3 shrink-0 bg-ink-700"></span>
+            Bring juniors along instead of shipping around them
+          </li>
         </ul>
       </div>
     </div>
@@ -80,8 +96,9 @@ import FlowLayout from "../layouts/FlowLayout.astro";
         Currently
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-paper-300">
-        Working remotely at Washmen on internal platforms, analytics, and cloud
-        automation. On the side I'm building MenuDash, a product of my own.
+        Working remotely at Washmen on internal platforms, applied AI, and
+        cloud automation. On the side I'm building Simmra, a recipe app of my
+        own.
       </p>
     </div>
   </section>
