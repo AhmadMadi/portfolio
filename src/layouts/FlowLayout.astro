@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import BaseHead from "../components/BaseHead.astro";
 import { ClientRouter } from "astro:transitions";
 
 const { title, step, total, backHref, nextHref } = Astro.props;
@@ -31,27 +32,13 @@ const pct = total ? Math.round((step / total) * 100) : 0;
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <title>{title}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Ahmad Madi — Full Stack Software Engineer specializing in backend systems, cloud automation, and reliability."
-    />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <BaseHead title={title} />
   </head>
 
   <body
-    class="min-h-screen bg-ink-950 text-paper-100 antialiased overflow-y-auto md:overflow-hidden"
+    class="min-h-screen bg-ink-950 text-paper-100 antialiased"
     data-base={baseUrl}
-    data-back={backHref ?? ""}
-    data-next={nextHref ?? ""}
+    data-pct={pct}
   >
     <ClientRouter />
 
@@ -87,6 +74,8 @@ const pct = total ? Math.round((step / total) * 100) : 0;
     </header>
 
     <!-- Main content -->
+    {/* min-h-screen is a floor, not a cap: short pages centre in the viewport,
+        long ones grow past it and the page scrolls normally. */}
     <main class="flex min-h-screen items-center justify-center px-5 pt-28 pb-28">
       <div class="w-full max-w-3xl">
         <slot />
@@ -98,6 +87,8 @@ const pct = total ? Math.round((step / total) * 100) : 0;
       <!-- Progress rail -->
       <div class="h-px w-full bg-ink-800">
         <div
+          id="flow-rail"
+          transition:persist="flow-rail"
           class="h-px bg-accent transition-[width] duration-500 ease-out"
           style={`width:${pct}%`}
         >
@@ -123,6 +114,8 @@ const pct = total ? Math.round((step / total) * 100) : 0;
               backHref && (
                 <a
                   href={backHref}
+                  data-flow="back"
+                  data-astro-transition="back"
                   class="group inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-3.5 py-1.5 text-sm text-paper-200 transition-colors duration-300 hover:border-ink-700 hover:bg-ink-850"
                 >
                   <svg
@@ -147,6 +140,7 @@ const pct = total ? Math.round((step / total) * 100) : 0;
               nextHref && (
                 <a
                   href={nextHref}
+                  data-flow="next"
                   class="group inline-flex items-center gap-1.5 rounded-full bg-paper-100 px-3.5 py-1.5 text-sm font-medium text-ink-950 transition-colors duration-300 hover:bg-white"
                 >
                   Next
@@ -172,56 +166,84 @@ const pct = total ? Math.round((step / total) * 100) : 0;
       </div>
     </footer>
 
-    <!-- Keyboard navigation: ← back, → next -->
+    <!-- Flow chrome: active nav, progress rail, and ← / → keyboard navigation.
+         Guarded because this runs again after every client-side swap. -->
     <script is:inline>
-      document.addEventListener("keydown", (e) => {
-        const back = document.body.dataset.back;
-        const next = document.body.dataset.next;
+      (() => {
+        if (window.__flowInit) return;
+        window.__flowInit = true;
 
-        const t = e.target;
-        const isTyping =
-          t &&
-          (t.tagName === "INPUT" ||
-            t.tagName === "TEXTAREA" ||
-            t.isContentEditable);
-
-        if (isTyping) return;
-
-        if (e.key === "ArrowLeft" && back) window.location.href = back;
-        if (e.key === "ArrowRight" && next) window.location.href = next;
-      });
-    </script>
-
-    <script is:inline>
-      function normalize(p) {
-        p = (p || "").split("?")[0].split("#")[0];
-        if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
-        return p || "/";
-      }
-
-      function getCurrentPath() {
-        const base = normalize(document.body.dataset.base || "/");
-        let current = normalize(window.location.pathname);
-        if (base !== "/" && current.startsWith(base)) {
-          current = normalize(current.slice(base.length));
+        function normalize(p) {
+          p = (p || "").split("?")[0].split("#")[0];
+          if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+          return p || "/";
         }
-        return current;
-      }
 
-      function updateActiveNav() {
-        const current = getCurrentPath();
-        document.querySelectorAll("a[data-nav]").forEach((a) => {
-          const href = normalize(a.getAttribute("href") || "/");
-          const active = current === href;
-          a.classList.toggle("text-paper-100", active);
-          a.classList.toggle("text-paper-500", !active);
-          if (active) a.setAttribute("aria-current", "page");
-          else a.removeAttribute("aria-current");
+        function getCurrentPath() {
+          const base = normalize(document.body.dataset.base || "/");
+          let current = normalize(window.location.pathname);
+          if (base !== "/" && current.startsWith(base)) {
+            current = normalize(current.slice(base.length));
+          }
+          return current;
+        }
+
+        function updateActiveNav() {
+          const current = getCurrentPath();
+          document.querySelectorAll("a[data-nav]").forEach((a) => {
+            const href = normalize(a.getAttribute("href") || "/");
+            const active = current === href;
+            a.classList.toggle("text-paper-100", active);
+            a.classList.toggle("text-paper-500", !active);
+            if (active) a.setAttribute("aria-current", "page");
+            else a.removeAttribute("aria-current");
+          });
+        }
+
+        // The rail persists across swaps, so setting the new width here lets it
+        // animate from the previous step instead of snapping into place.
+        function updateRail() {
+          const rail = document.getElementById("flow-rail");
+          const pct = document.body.dataset.pct;
+          if (rail && pct != null) rail.style.width = pct + "%";
+        }
+
+        function sync() {
+          updateActiveNav();
+          updateRail();
+        }
+
+        document.addEventListener("keydown", (e) => {
+          const t = e.target;
+          if (
+            t &&
+            (t.tagName === "INPUT" ||
+              t.tagName === "TEXTAREA" ||
+              t.isContentEditable)
+          ) {
+            return;
+          }
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+          const dir =
+            e.key === "ArrowLeft"
+              ? "back"
+              : e.key === "ArrowRight"
+                ? "next"
+                : null;
+          if (!dir) return;
+
+          // Click the real link so its transition direction is respected.
+          const link = document.querySelector('a[data-flow="' + dir + '"]');
+          if (link) {
+            e.preventDefault();
+            link.click();
+          }
         });
-      }
 
-      document.addEventListener("DOMContentLoaded", updateActiveNav);
-      document.addEventListener("astro:after-swap", updateActiveNav);
+        document.addEventListener("astro:after-swap", sync);
+        sync();
+      })();
     </script>
   </body>
 </html>

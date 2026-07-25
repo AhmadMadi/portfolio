@@ -1,0 +1,29 @@
+---
+const { title } = Astro.props;
+---
+
+<meta charset="utf-8" />
+<title>{title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta
+  name="description"
+  content="Ahmad Madi — Software Engineer working on backend systems and applied AI: LLM summarization pipelines, cloud automation, and reliability on AWS."
+/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- Share cards. Still missing og:image + og:url — both need the deployed
+     origin, which means setting `site` in astro.config.mjs. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta
+  property="og:description"
+  content="Backend systems and applied AI: LLM summarization pipelines, agent tooling, and cloud automation on AWS."
+/>
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>

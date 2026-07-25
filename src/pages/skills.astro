@@ -3,16 +3,38 @@ import FlowLayout from "../layouts/FlowLayout.astro";
 
 const groups = [
   {
+    label: "Applied AI",
+    items: [
+      "AWS Bedrock",
+      "Amazon Nova",
+      "AssemblyAI",
+      "Summarization pipelines",
+      "Claude Code",
+      "Agent harnesses",
+      "Automated quality gates",
+      "Cost tuning",
+    ],
+  },
+  {
     label: "Backend",
     items: ["Node.js", "TypeScript", "Python", "REST APIs", "Microservices", "SQL / NoSQL"],
   },
   {
     label: "Cloud & Reliability",
-    items: ["AWS Lambda", "ECS", "S3", "Redshift", "SQS / SNS", "Observability"],
+    items: [
+      "AWS Lambda",
+      "ECS",
+      "S3",
+      "Redshift",
+      "DynamoDB",
+      "SQS / SNS",
+      "Docker",
+      "Observability",
+    ],
   },
   {
     label: "Frontend",
-    items: ["React", "TypeScript", "UI migrations", "Performance"],
+    items: ["React", "Next.js", "TypeScript", "UI migrations", "Performance"],
   },
   {
     label: "Quality & Delivery",
@@ -32,12 +54,13 @@ const groups = [
     <header class="space-y-4">
       <p class="eyebrow">03 — Skills</p>
       <h1
-        class="font-display text-4xl font-medium tracking-tight text-paper-100"
+        class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-5xl"
       >
         The toolkit
       </h1>
       <p class="max-w-2xl leading-relaxed text-paper-400">
         The tools I actually reach for, not everything I've ever touched.
+        Everything here is something I've shipped with.
       </p>
     </header>
 

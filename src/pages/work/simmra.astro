@@ -1,0 +1,130 @@
+---
+import WindowLayout from "../../layouts/WindowLayout.astro";
+
+const metrics = [
+  { value: "2", unit: "", label: "platforms" },
+  { value: "12", unit: "", label: "languages, incl. RTL" },
+  { value: "1", unit: "", label: "person on it" },
+];
+
+const chapters = [
+  {
+    n: "01",
+    title: "One library instead of twelve places",
+    body: [
+      "Everyone I know keeps recipes the same way: a screenshot here, a link there, a note they'll never find again. The recipe isn't lost exactly, it's just never where you are when you need it.",
+      "Simmra saves any published recipe into a library that's actually yours — searchable, scalable to the number of people you're feeding, and there in a couple of seconds rather than a couple of minutes of scrolling.",
+    ],
+  },
+  {
+    n: "02",
+    title: "Built for the moment you're cooking",
+    body: [
+      "A recipe app gets used in the worst possible conditions: hands wet, phone on the counter, three things happening at once. So cook mode is large text, timers built in, and a screen that refuses to go dark halfway through a step.",
+      "It's the part of the app I use most, and the part that took the most rewriting to get out of the way.",
+    ],
+  },
+  {
+    n: "03",
+    title: "Your version, without losing theirs",
+    body: [
+      "People don't cook recipes as written. They halve the sugar, swap the herb, add the step the author left out. Simmra lets you change a saved recipe and share your version with a link.",
+      "The interesting problem is what happens when the original changes underneath you. You get told, and you decide — keep your version or take the update. Nobody's edits get silently overwritten, which is the kind of thing you only notice when it's done wrong.",
+    ],
+  },
+];
+---
+
+<WindowLayout
+  title="Simmra – Ahmad Madi"
+  slug="simmra"
+  accent="#db7b52"
+>
+  <article class="space-y-14">
+    <header class="space-y-6">
+      <p class="eyebrow">Simmra · Independent</p>
+
+      <h1
+        class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-6xl"
+      >
+        A recipe app<br />
+        <span class="text-paper-400">for home cooks</span>
+      </h1>
+
+      <p class="max-w-2xl text-[1.05rem] leading-relaxed text-paper-200">
+        A cookbook that keeps pace with your kitchen — save recipes, cook from
+        them, change them without losing the original. On iOS and Android, in
+        twelve languages.
+      </p>
+
+      <p class="max-w-2xl leading-relaxed text-paper-500">
+        My own product. I designed it, built it, and shipped it, which mostly
+        meant learning how many decisions there are between "this should exist"
+        and something a stranger can install.
+      </p>
+    </header>
+
+    <dl
+      class="grid gap-px overflow-hidden rounded-2xl border border-ink-800 bg-ink-800 sm:grid-cols-3"
+    >
+      {
+        metrics.map((m) => (
+          <div class="bg-ink-950 p-5">
+            <dd class="font-display text-3xl font-medium tracking-tight text-paper-100">
+              {m.value}
+              <span class="text-lg text-paper-500">{m.unit}</span>
+            </dd>
+            <dt class="mt-1.5 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+              {m.label}
+            </dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="space-y-12">
+      {
+        chapters.map((c) => (
+          <section class="rule-top pt-6">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-[0.7rem] text-[var(--project-accent)]">{c.n}</span>
+              <h2 class="font-display text-2xl font-medium tracking-tight text-paper-100">
+                {c.title}
+              </h2>
+            </div>
+
+            <div class="mt-5 max-w-2xl space-y-4">
+              {c.body.map((p) => (
+                <p class="leading-relaxed text-paper-400">{p}</p>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="rule-top flex flex-wrap items-center gap-4 pt-6">
+      <a
+        href="https://simmra.app"
+        target="_blank"
+        rel="noreferrer"
+        class="group inline-flex items-center gap-2 rounded-full bg-paper-100 px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors duration-300 hover:bg-white"
+      >
+        See it at simmra.app
+        <svg
+          class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 11 11 5m0 0H6m5 0v5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </article>
+</WindowLayout>

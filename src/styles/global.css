@@ -2,8 +2,8 @@
 
 /* ---------------------------------------------------------------------------
    Design tokens
-   A restrained, editorial dark theme. One serif display face, one grotesque
-   for text, and a single disciplined accent. No gradients, no glow.
+   A restrained, editorial dark theme. One grotesque display face, one sans
+   for text, one mono for labels, and a single disciplined accent.
 --------------------------------------------------------------------------- */
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -18,9 +18,13 @@
   --color-ink-700: #2a2a30;
   --color-paper-100: #f4f3f1;
   --color-paper-200: #e7e6e2;
+  --color-paper-300: #c8c7c2;
   --color-paper-400: #a9a8a3;
-  --color-paper-500: #86857f;
-  --color-paper-600: #63625d;
+  /* The bottom of the ramp is contrast-bound, not taste-bound: on a near-black
+     canvas nothing below ~4.5:1 is legible as body text, so 500/600 are spaced
+     to land at 6.3:1 and 4.9:1 rather than as free aesthetic choices. */
+  --color-paper-500: #92918a;
+  --color-paper-600: #7f7e78;
 
   /* Single accent — a muted amber, used sparingly */
   --color-accent: #e0a34a;
@@ -120,6 +124,50 @@
   /* Rule-lined surface: a single hairline instead of a heavy boxed card */
   .rule-top {
     border-top: 1px solid var(--color-ink-800);
+  }
+
+  /* Inside a project window the eyebrow carries that project's brand colour
+     instead of the site's amber. */
+  [data-project] .eyebrow {
+    color: var(--project-accent);
+  }
+
+  [data-project] .eyebrow::before {
+    background: color-mix(in oklab, var(--project-accent) 60%, transparent);
+  }
+
+  [data-project] ::selection {
+    background: var(--project-accent);
+    color: var(--color-ink-950);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Page transitions
+   One soft crossfade, nothing that moves the layout. `both` fill-mode is not
+   optional: without it the outgoing snapshot snaps back to full opacity for a
+   frame and the transition overlay can linger on top of the page, swallowing
+   clicks on the header and footer.
+--------------------------------------------------------------------------- */
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 150ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 240ms var(--ease-out-quint) both vt-fade-in;
   }
 }
 
