@@ -77,7 +77,10 @@
    Small, reusable primitives (kept minimal on purpose)
 --------------------------------------------------------------------------- */
 @layer components {
-  /* Editorial section eyebrow: monospaced-feeling index + label */
+  /* Editorial section eyebrow: monospaced-feeling index + label.
+     Wears the surface's accent — the site amber on flow pages, and each
+     project's brand colour inside its window (see [data-project] below).
+     This is where the accent lives; it isn't sprinkled anywhere else. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -87,14 +90,14 @@
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-paper-500);
+    color: var(--color-accent);
   }
 
   .eyebrow::before {
     content: "";
     width: 1.75rem;
     height: 1px;
-    background: var(--color-ink-700);
+    background: color-mix(in oklab, var(--color-accent) 60%, transparent);
   }
 
   /* Animated underline for nav + inline links */
@@ -168,6 +171,32 @@
 
   ::view-transition-new(root) {
     animation: 240ms var(--ease-out-quint) both vt-fade-in;
+  }
+
+  /* Card ↔ window morph: retime every layer of the pair onto one clock
+     (box, image-pair, and both snapshots), so nothing lands early. The
+     keyframes stay the UA defaults — only pace and easing change. */
+  ::view-transition-group(project-washmen),
+  ::view-transition-group(project-simmra),
+  ::view-transition-image-pair(project-washmen),
+  ::view-transition-image-pair(project-simmra),
+  ::view-transition-old(project-washmen),
+  ::view-transition-old(project-simmra),
+  ::view-transition-new(project-washmen),
+  ::view-transition-new(project-simmra) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--ease-out-quint);
+  }
+}
+
+/* The universal selector below doesn't reach view-transition pseudo-elements;
+   kill them explicitly for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

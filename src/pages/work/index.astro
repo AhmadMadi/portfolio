@@ -60,7 +60,7 @@ const projects = [
         projects.map((p) => (
           <a
             href={p.href}
-            transition:name={`project-${p.slug}`}
+            data-card-slug={p.slug}
             style={`--project-accent: ${p.accent}`}
             class="group block py-8"
           >

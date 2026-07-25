@@ -29,10 +29,11 @@ const {
   >
     <ClientRouter />
 
-    {/* Shares its transition name with the card on /work, so the card grows
-        into this window instead of the page simply swapping. */}
+    {/* The morph target is the article header inside the page (same
+        view-transition-name as the clicked card), NOT this root: morphing a
+        full-page snapshot smears; a header-sized block reads as the card
+        settling into place. */}
     <div
-      transition:name={`project-${slug}`}
       data-project={slug}
       style={`--project-accent: ${accent}`}
       class="min-h-screen"
@@ -44,30 +45,34 @@ const {
       >
       </div>
 
-      <a
-        href={closeHref}
-        aria-label="Close project"
-        class="group fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-ink-800 bg-ink-950/70 text-paper-400 backdrop-blur-xl transition-colors duration-300 hover:border-ink-700 hover:bg-ink-850 hover:text-[var(--project-accent)] sm:right-6 sm:top-6"
-      >
-        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path
-            d="m4 4 8 8M12 4l-8 8"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"></path>
-        </svg>
-      </a>
+      <nav aria-label="Project window">
+        <a
+          href={closeHref}
+          aria-label="Close project"
+          class="group fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-ink-800 bg-ink-950/70 text-paper-400 backdrop-blur-xl transition-colors duration-300 hover:border-ink-700 hover:bg-ink-850 hover:text-[var(--project-accent)] sm:right-6 sm:top-6"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="m4 4 8 8M12 4l-8 8"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"></path>
+          </svg>
+        </a>
+      </nav>
 
       <main class="mx-auto w-full max-w-3xl px-5 pt-20 pb-24 sm:pt-24">
         <slot />
       </main>
 
-      <a
-        href={closeHref}
-        class="block pb-8 text-center font-mono text-[0.7rem] uppercase tracking-wide text-paper-600 transition-colors duration-300 hover:text-[var(--project-accent)]"
-      >
-        Close · Esc
-      </a>
+      <footer>
+        <a
+          href={closeHref}
+          class="block pb-8 text-center font-mono text-[0.7rem] uppercase tracking-wide text-paper-600 transition-colors duration-300 hover:text-[var(--project-accent)]"
+        >
+          Close · Esc
+        </a>
+      </footer>
     </div>
 
     <!-- Esc closes the window. Guarded: re-runs after every client-side swap. -->

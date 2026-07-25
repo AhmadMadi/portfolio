@@ -1,5 +1,6 @@
 ---
 const { title } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
 ---
 
 <meta charset="utf-8" />
@@ -11,10 +12,12 @@ const { title } = Astro.props;
 />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<!-- Share cards. Still missing og:image + og:url — both need the deployed
-     origin, which means setting `site` in astro.config.mjs. -->
+{canonical && <link rel="canonical" href={canonical} />}
+
+<!-- Share cards. Still missing og:image — needs an actual image file. -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content={title} />
+{canonical && <meta property="og:url" content={canonical} />}
 <meta
   property="og:description"
   content="Backend systems and applied AI: LLM summarization pipelines, agent tooling, and cloud automation on AWS."
@@ -27,3 +30,54 @@ const { title } = Astro.props;
   href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
   rel="stylesheet"
 />
+
+<!-- Card ↔ window morph naming.
+     Cards must NOT carry a static view-transition-name: an element whose name
+     has no counterpart on the incoming page gets lifted into its own layer and
+     fades out detached from the page (the "floating ghost card" artifact).
+     So the name is applied only to the card you actually click, just in time
+     for the snapshot — and on close, to the matching card in the incoming
+     Work page. Guarded: this document-level setup must run once. -->
+<script is:inline>
+  (() => {
+    if (window.__vtNames) return;
+    window.__vtNames = true;
+
+    const clear = () =>
+      document
+        .querySelectorAll("[data-card-slug]")
+        .forEach((a) => (a.style.viewTransitionName = ""));
+
+    // Capture phase so this beats the ClientRouter's own click handler.
+    document.addEventListener(
+      "click",
+      (e) => {
+        // Modified clicks open a new tab — no navigation here, so naming the
+        // card would leave a stale name that ghosts on a later swap.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const card = e.target.closest?.("a[data-card-slug]");
+        if (!card) return;
+        clear();
+        card.style.viewTransitionName = "project-" + card.dataset.cardSlug;
+      },
+      true,
+    );
+
+    // Closing a window (✕ / Esc / back): give the incoming page's matching
+    // card the name so the header morphs back down into it.
+    document.addEventListener("astro:before-swap", (e) => {
+      const from = e.from?.pathname?.match(/^\/work\/([a-z]+)\/?$/);
+      const toWork = /^\/work\/?$/.test(e.to?.pathname ?? "");
+      if (from && toWork) {
+        const card = e.newDocument.querySelector(
+          `a[data-card-slug="${from[1]}"]`,
+        );
+        if (card) card.style.viewTransitionName = "project-" + from[1];
+      }
+    });
+
+    // Drop the name once the transition has finished, so the card doesn't
+    // ghost on the next unrelated navigation.
+    document.addEventListener("astro:page-load", () => setTimeout(clear, 400));
+  })();
+</script>

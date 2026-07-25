@@ -1,0 +1,45 @@
+---
+import "../styles/global.css";
+import BaseHead from "../components/BaseHead.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title="Not found – Ahmad Madi" />
+  </head>
+
+  <body class="min-h-screen bg-ink-950 text-paper-100 antialiased">
+    <main class="flex min-h-screen items-center justify-center px-5">
+      <section class="w-full max-w-3xl space-y-8">
+        <div class="space-y-4">
+          <p class="eyebrow">404</p>
+          <h1
+            class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-6xl"
+          >
+            Nothing here.
+          </h1>
+          <p class="max-w-xl leading-relaxed text-paper-400">
+            Whatever this address once pointed at, it's gone or it never
+            existed. The work, at least, is where it should be.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a
+            href="/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-paper-100 px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors duration-300 hover:bg-white"
+          >
+            Back home
+          </a>
+          <a
+            href="/work"
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-ink-700 px-5 py-2.5 text-sm text-paper-100 transition-colors duration-300 hover:bg-ink-850"
+          >
+            See the work
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

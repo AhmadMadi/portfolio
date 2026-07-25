@@ -6,13 +6,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:contrast": "node scripts/contrast-check.mjs src/styles/global.css",
+    "check:flow": "node scripts/flow-check.mjs",
+    "check:audit": "node scripts/audit.mjs",
+    "check": "npm run check:contrast && npm run check:flow && npm run check:audit"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
     "astro": "^5.16.5"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",
+    "axe-core": "^4.12.1",
+    "puppeteer-core": "^24.43.1",
     "tailwindcss": "^4.1.18"
   }
 }

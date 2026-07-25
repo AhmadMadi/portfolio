@@ -18,7 +18,8 @@ const links = [
 const navLinkClass = (href) => {
   const active = path === href;
   return [
-    "link-underline transition-colors duration-300",
+    // py+negative-my grows the tap target to ~40px without moving a pixel.
+    "link-underline -my-2.5 py-2.5 transition-colors duration-300",
     active ? "text-paper-100" : "text-paper-500 hover:text-paper-200",
   ].join(" ");
 };
@@ -50,7 +51,7 @@ const pct = total ? Math.round((step / total) * 100) : 0;
         >
           <a
             href="/"
-            class="font-display text-base font-semibold tracking-tight text-paper-100"
+            class="-my-2 py-2 font-display text-base font-semibold tracking-tight text-paper-100"
             aria-label="Ahmad Madi — home"
           >
             AM<span class="text-accent">.</span>
@@ -116,7 +117,7 @@ const pct = total ? Math.round((step / total) * 100) : 0;
                   href={backHref}
                   data-flow="back"
                   data-astro-transition="back"
-                  class="group inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-3.5 py-1.5 text-sm text-paper-200 transition-colors duration-300 hover:border-ink-700 hover:bg-ink-850"
+                  class="group inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-3.5 py-2.5 text-sm text-paper-200 transition-colors duration-300 hover:border-ink-700 hover:bg-ink-850"
                 >
                   <svg
                     class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5"
@@ -141,7 +142,7 @@ const pct = total ? Math.round((step / total) * 100) : 0;
                 <a
                   href={nextHref}
                   data-flow="next"
-                  class="group inline-flex items-center gap-1.5 rounded-full bg-paper-100 px-3.5 py-1.5 text-sm font-medium text-ink-950 transition-colors duration-300 hover:bg-white"
+                  class="group inline-flex items-center gap-1.5 rounded-full bg-paper-100 px-3.5 py-2.5 text-sm font-medium text-ink-950 transition-colors duration-300 hover:bg-white"
                 >
                   Next
                   <svg
