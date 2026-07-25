@@ -83,7 +83,7 @@ await settle();
 check("Esc is inert on flow pages", path() === "/skills", path());
 
 // --- Scrolling ----------------------------------------------------------
-for (const p of ["", "about", "work", "work/washmen", "work/simmra", "skills", "contact"]) {
+for (const p of ["", "about", "work", "work/washmen", "work/simmra", "work/morse-dojo", "skills", "contact"]) {
   await page.goto(`${BASE}/${p}`, { waitUntil: "networkidle0" });
   const m = await page.evaluate(() => {
     window.scrollTo({ top: 99999, behavior: "instant" });

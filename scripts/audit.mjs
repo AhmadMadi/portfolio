@@ -15,7 +15,7 @@ const BASE = process.env.BASE_URL ?? "http://localhost:4321";
 const CHROME =
   process.env.CHROME_BIN ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const ROUTES = ["/", "/about", "/work", "/work/washmen", "/work/simmra", "/skills", "/contact", "/404"];
+const ROUTES = ["/", "/about", "/work", "/work/washmen", "/work/simmra", "/work/morse-dojo", "/skills", "/contact", "/404"];
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new" });
 const page = await browser.newPage();

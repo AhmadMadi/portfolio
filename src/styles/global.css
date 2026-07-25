@@ -178,12 +178,16 @@
      keyframes stay the UA defaults — only pace and easing change. */
   ::view-transition-group(project-washmen),
   ::view-transition-group(project-simmra),
+  ::view-transition-group(project-morse-dojo),
   ::view-transition-image-pair(project-washmen),
   ::view-transition-image-pair(project-simmra),
+  ::view-transition-image-pair(project-morse-dojo),
   ::view-transition-old(project-washmen),
   ::view-transition-old(project-simmra),
+  ::view-transition-old(project-morse-dojo),
   ::view-transition-new(project-washmen),
-  ::view-transition-new(project-simmra) {
+  ::view-transition-new(project-simmra),
+  ::view-transition-new(project-morse-dojo) {
     animation-duration: 300ms;
     animation-timing-function: var(--ease-out-quint);
   }

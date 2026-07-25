@@ -1,0 +1,130 @@
+---
+import WindowLayout from "../../layouts/WindowLayout.astro";
+
+const metrics = [
+  { value: "20", unit: "wpm", label: "character speed, day one" },
+  { value: "10", unit: "", label: "belts on the Koch ladder" },
+  { value: "0", unit: "", label: "servers, all on-device" },
+];
+
+const chapters = [
+  {
+    n: "01",
+    title: "Learned by ear, not from a chart",
+    body: [
+      "Every Morse chart is a trap. Learn the symbols visually and you end up counting dits in your head forever, capped at whatever speed counting allows. The people who actually use CW know each character as a sound, the way you know a word.",
+      "So the dojo never slows the characters down. They sound at twenty words per minute from the first minute — only the silence between them stretches while you learn, then closes as you climb. That's the Koch and Farnsworth methods, older than most radios, finally dressed like a game.",
+    ],
+  },
+  {
+    n: "02",
+    title: "The game mechanics are the pedagogy",
+    body: [
+      "Instead of bolting points onto flashcards, every system maps onto how the skill is actually built. The combo meter rewards answering without hesitation, which is the real skill: instant recognition. Characters you neglect fade over the days and start coming up more often — spaced repetition wearing a gi.",
+      "Belts are earned in a one-shot grading: one passage, sent once, three attempts a day. The scarcity is the point. A belt you can retry forever isn't worth wearing.",
+    ],
+  },
+  {
+    n: "03",
+    title: "A key that shows you your fist",
+    body: [
+      "Sending is a rhythm skill, and “wrong, try again” teaches rhythm badly. Work the straight key and your keying is drawn on a timeline against a ghost of the ideal — you see that your dah came up forty milliseconds short instead of being told you failed.",
+      "The key adapts its dot-dash threshold to your hand instead of a fixed timing, and letters commit themselves when you pause, no submit button — the same contract as a real operator's fist. It's also the hero of the landing page: the key is live before you've clicked anything.",
+    ],
+  },
+];
+---
+
+<WindowLayout
+  title="Morse Dojo – Ahmad Madi"
+  slug="morse-dojo"
+  accent="#ffb454"
+>
+  <article class="space-y-14">
+    <header class="space-y-6" style="view-transition-name: project-morse-dojo">
+      <p class="eyebrow">Morse Dojo · Independent</p>
+
+      <h1
+        class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-6xl"
+      >
+        Morse code,<br />
+        <span class="text-paper-400">trained by ear</span>
+      </h1>
+
+      <p class="max-w-2xl text-[1.05rem] leading-relaxed text-paper-200">
+        A midnight training hall for the oldest digital mode — full-speed audio
+        from the first day, a belt ladder over the Koch method, and a straight
+        key that grades your rhythm, not just your answer.
+      </p>
+
+      <p class="max-w-2xl leading-relaxed text-paper-500">
+        My own product: the timing engine, the game design, and the
+        amber-on-black room it lives in. There is no backend and nothing to
+        sign up for — your training record never leaves your browser.
+      </p>
+    </header>
+
+    <dl
+      class="grid gap-px overflow-hidden rounded-2xl border border-ink-800 bg-ink-800 sm:grid-cols-3"
+    >
+      {
+        metrics.map((m) => (
+          <div class="bg-ink-950 p-5">
+            <dd class="font-display text-3xl font-medium tracking-tight text-paper-100">
+              {m.value}
+              <span class="text-lg text-paper-500">{m.unit}</span>
+            </dd>
+            <dt class="mt-1.5 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+              {m.label}
+            </dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="space-y-12">
+      {
+        chapters.map((c) => (
+          <section class="rule-top pt-6">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-[0.7rem] text-[var(--project-accent)]">{c.n}</span>
+              <h2 class="font-display text-2xl font-medium tracking-tight text-paper-100">
+                {c.title}
+              </h2>
+            </div>
+
+            <div class="mt-5 max-w-2xl space-y-4">
+              {c.body.map((p) => (
+                <p class="leading-relaxed text-paper-400">{p}</p>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="rule-top flex flex-wrap items-center gap-4 pt-6">
+      <a
+        href="https://morse-dojo.vercel.app"
+        target="_blank"
+        rel="noreferrer"
+        class="group inline-flex items-center gap-2 rounded-full bg-paper-100 px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors duration-300 hover:bg-white"
+      >
+        Enter the dojo
+        <svg
+          class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 11 11 5m0 0H6m5 0v5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </article>
+</WindowLayout>
