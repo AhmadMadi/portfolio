@@ -5,6 +5,7 @@ const projects = [
   {
     href: "/work/washmen",
     slug: "washmen",
+    font: "'Ubuntu', sans-serif",
     accent: "#8f9dff",
     label: "Washmen",
     kind: "Internal platform · Applied AI",
@@ -20,6 +21,7 @@ const projects = [
   {
     href: "/work/simmra",
     slug: "simmra",
+    font: "'Fraunces', serif",
     accent: "#db7b52",
     label: "Simmra",
     kind: "Independent · Mobile app",
@@ -35,6 +37,7 @@ const projects = [
   {
     href: "/work/morse-dojo",
     slug: "morse-dojo",
+    font: "'Chakra Petch', sans-serif",
     accent: "#ffb454",
     label: "Morse Dojo",
     kind: "Independent · Web app",
@@ -55,6 +58,7 @@ const samples = [
   {
     href: "https://steccolino.vercel.app",
     slug: "steccolino",
+    font: "'Playfair Display', serif",
     accent: "#e0637f",
     label: "Steccolino",
     kind: "Spec build · Brand site",
@@ -70,6 +74,7 @@ const samples = [
   {
     href: "https://detailing.ahmadmadi.dev",
     slug: "detailing",
+    font: "'Barlow Condensed', sans-serif",
     accent: "#a9d91f",
     label: "Detail & Drive",
     kind: "Spec build · Mobile detailing",
@@ -92,6 +97,10 @@ const samples = [
   backHref="/about"
   nextHref="/skills"
 >
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Chakra+Petch:wght@500;600&family=Barlow+Condensed:wght@500;600&family=Playfair+Display:wght@500;600&display=swap"
+  />
   <section class="space-y-14">
     <header class="space-y-4">
       <p class="eyebrow">02 · Work</p>
@@ -121,7 +130,8 @@ const samples = [
                   {p.label} · {p.kind}
                 </p>
                 <h2
-                  class="font-display text-2xl font-medium tracking-tight text-paper-100 transition-colors duration-300 group-hover:text-[var(--project-accent)] sm:text-3xl"
+                  class="text-2xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-3xl"
+                  style={`font-family: ${p.font}`}
                 >
                   {p.title}
                 </h2>
@@ -189,7 +199,8 @@ const samples = [
                     {p.label} · {p.kind}
                   </p>
                   <h3
-                    class="font-display text-2xl font-medium tracking-tight text-paper-100 transition-colors duration-300 group-hover:text-[var(--project-accent)] sm:text-3xl"
+                    class="text-2xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-3xl"
+                    style={`font-family: ${p.font}`}
                   >
                     {p.title}
                   </h3>
