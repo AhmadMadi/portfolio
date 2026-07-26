@@ -48,6 +48,26 @@ const projects = [
     ],
   },
 ];
+
+/* Spec builds pitched to local businesses. External live demos, so they
+   link out rather than to a case-study page. */
+const samples = [
+  {
+    href: "https://detailing.ahmadmadi.dev",
+    slug: "detailing",
+    accent: "#a9d91f",
+    label: "Detail & Drive",
+    kind: "Spec build · Mobile detailing",
+    title: "A detailing van, booked over WhatsApp",
+    blurb:
+      "A one-page site with a single job: turn a visitor into a pre-filled WhatsApp booking. Pick a package, add extras, send. White-label underneath — name, colors, prices and packages all live in one config file.",
+    metrics: [
+      { value: "30", unit: "s", label: "to build a booking" },
+      { value: "1", unit: "", label: "file to rebrand" },
+      { value: "0", unit: "", label: "backend servers" },
+    ],
+  },
+];
 ---
 
 <FlowLayout
@@ -57,7 +77,7 @@ const projects = [
   backHref="/about"
   nextHref="/skills"
 >
-  <section class="space-y-10">
+  <section class="space-y-14">
     <header class="space-y-4">
       <p class="eyebrow">02 — Work</p>
       <h1
@@ -77,10 +97,10 @@ const projects = [
             href={p.href}
             data-card-slug={p.slug}
             style={`--project-accent: ${p.accent}`}
-            class="group block py-8"
+            class="group block py-12"
           >
             <div class="flex items-start justify-between gap-6">
-              <div class="min-w-0 space-y-3">
+              <div class="min-w-0 space-y-4">
                 <p class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
                   {p.label} · {p.kind}
                 </p>
@@ -109,7 +129,7 @@ const projects = [
 
             {/* Numbers carry the visual weight, so a skimmer gets the point
                 without opening the detail page. */}
-            <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+            <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-5">
               {p.metrics.map((m) => (
                 <div>
                   <dd class="font-display text-2xl font-medium tracking-tight text-paper-100 sm:text-3xl">
@@ -125,6 +145,76 @@ const projects = [
           </a>
         ))
       }
+    </div>
+
+    <div class="space-y-8">
+      <header class="space-y-3">
+        <h2 class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+          Sample work
+        </h2>
+        <p class="max-w-2xl text-sm leading-relaxed text-paper-400">
+          Spec builds I pitch to local businesses. Live demos with sample
+          content, one config file away from carrying a real brand.
+        </p>
+      </header>
+
+      <div class="divide-y divide-ink-800 border-y border-ink-800">
+        {
+          samples.map((p) => (
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noreferrer"
+              data-card-slug={p.slug}
+              style={`--project-accent: ${p.accent}`}
+              class="group block py-12"
+            >
+              <div class="flex items-start justify-between gap-6">
+                <div class="min-w-0 space-y-4">
+                  <p class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                    {p.label} · {p.kind}
+                  </p>
+                  <h3
+                    class="font-display text-2xl font-medium tracking-tight text-paper-100 transition-colors duration-300 group-hover:text-[var(--project-accent)] sm:text-3xl"
+                  >
+                    {p.title}
+                  </h3>
+                  <p class="max-w-xl text-sm leading-relaxed text-paper-400">
+                    {p.blurb}
+                  </p>
+                </div>
+
+                {/* Diagonal arrow: this one leaves the site. */}
+                <span class="mt-1 shrink-0 text-paper-600 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--project-accent)]">
+                  <svg class="h-5 w-5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 11 11 5m0 0H6.5M11 5v4.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+
+              <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-5">
+                {p.metrics.map((m) => (
+                  <div>
+                    <dd class="font-display text-2xl font-medium tracking-tight text-paper-100 sm:text-3xl">
+                      {m.value}
+                      <span class="text-base text-paper-500 sm:text-lg">{m.unit}</span>
+                    </dd>
+                    <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                      {m.label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 </FlowLayout>
