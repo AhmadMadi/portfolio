@@ -127,14 +127,20 @@ const samples = [
               <div class="min-w-0 space-y-4">
                 <p class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide" style="color: var(--project-accent)">
                   <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--project-accent)]" aria-hidden="true"></span>
-                  {p.label} · {p.kind}
+                  {p.kind}
                 </p>
                 <h2
-                  class="text-2xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-3xl"
+                  class="text-3xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-4xl"
+                  style={`font-family: ${p.font}`}
+                >
+                  {p.label}
+                </h2>
+                <p
+                  class="text-lg leading-snug text-paper-200 sm:text-xl"
                   style={`font-family: ${p.font}`}
                 >
                   {p.title}
-                </h2>
+                </p>
                 <p class="max-w-xl text-[0.95rem] leading-relaxed text-paper-300">
                   {p.blurb}
                 </p>
@@ -196,14 +202,20 @@ const samples = [
                 <div class="min-w-0 space-y-4">
                   <p class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide" style="color: var(--project-accent)">
                     <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--project-accent)]" aria-hidden="true"></span>
-                    {p.label} · {p.kind}
+                    {p.kind}
                   </p>
                   <h3
-                    class="text-2xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-3xl"
+                    class="text-3xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-4xl"
+                    style={`font-family: ${p.font}`}
+                  >
+                    {p.label}
+                  </h3>
+                  <p
+                    class="text-lg leading-snug text-paper-200 sm:text-xl"
                     style={`font-family: ${p.font}`}
                   >
                     {p.title}
-                  </h3>
+                  </p>
                   <p class="max-w-xl text-[0.95rem] leading-relaxed text-paper-300">
                     {p.blurb}
                   </p>
