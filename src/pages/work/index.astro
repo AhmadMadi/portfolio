@@ -10,7 +10,7 @@ const projects = [
     kind: "Internal platform · Applied AI",
     title: "The system ops runs on",
     blurb:
-      "Six years on one internal platform — the automation and services underneath it, a rebuild with no downtime, support calls that summarize themselves, and an agent I built to migrate the interface screen by screen.",
+      "Six years on the internal platform a logistics company runs on daily. Automation and analytics underneath, a rebuild with no downtime, support calls that summarize themselves, and an agent that migrated the interface screen by screen.",
     metrics: [
       { value: "75×", unit: "", label: "faster critical API" },
       { value: "56", unit: "", label: "screens migrated" },
@@ -25,7 +25,7 @@ const projects = [
     kind: "Independent · Mobile app",
     title: "A recipe app for home cooks",
     blurb:
-      "Most people keep their recipes in screenshots and open tabs. Simmra puts them in one library you can search, scale, and actually cook from. I designed, built, and shipped it myself.",
+      "Most people keep recipes in screenshots and open tabs. Simmra puts them in one library you can search, scale, and actually cook from. Designed, built, and shipped solo.",
     metrics: [
       { value: "2", unit: "", label: "platforms" },
       { value: "12", unit: "", label: "languages" },
@@ -40,7 +40,7 @@ const projects = [
     kind: "Independent · Web app",
     title: "Morse code, trained by ear",
     blurb:
-      "A training game for the oldest digital mode: full-speed audio from day one, a belt ladder over the Koch method, and a straight key that grades your rhythm. No accounts, no backend — everything lives in your browser.",
+      "A training game for the oldest digital mode: full-speed audio from day one, a belt ladder over the Koch method, and a straight key that grades your rhythm. Everything lives in your browser.",
     metrics: [
       { value: "40", unit: "", label: "characters by ear" },
       { value: "10", unit: "", label: "belts to climb" },
@@ -53,6 +53,21 @@ const projects = [
    link out rather than to a case-study page. */
 const samples = [
   {
+    href: "https://steccolino.vercel.app",
+    slug: "steccolino",
+    accent: "#e0637f",
+    label: "Steccolino",
+    kind: "Spec build · Brand site",
+    title: "A gelato brand, in two languages",
+    blurb:
+      "A bilingual brand site with full right-to-left Arabic, a hand-drawn SVG illustration system, and an occasion-driven WhatsApp enquiry funnel. A fictional brand wearing a production-grade design system.",
+    metrics: [
+      { value: "2", unit: "", label: "languages" },
+      { value: "14", unit: "", label: "drawn tiles" },
+      { value: "0", unit: "", label: "stock photos" },
+    ],
+  },
+  {
     href: "https://detailing.ahmadmadi.dev",
     slug: "detailing",
     accent: "#a9d91f",
@@ -60,7 +75,7 @@ const samples = [
     kind: "Spec build · Mobile detailing",
     title: "A detailing van, booked over WhatsApp",
     blurb:
-      "A one-page site with a single job: turn a visitor into a pre-filled WhatsApp booking. Pick a package, add extras, send. White-label underneath — name, colors, prices and packages all live in one config file.",
+      "A one-page site with a single job: turn a visitor into a pre-filled WhatsApp booking. White-label underneath, so rebranding for a new client is one config file.",
     metrics: [
       { value: "30", unit: "s", label: "to build a booking" },
       { value: "1", unit: "", label: "file to rebrand" },
@@ -79,14 +94,14 @@ const samples = [
 >
   <section class="space-y-14">
     <header class="space-y-4">
-      <p class="eyebrow">02 — Work</p>
+      <p class="eyebrow">02 · Work</p>
       <h1
         class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-5xl"
       >
         Selected work
       </h1>
       <p class="max-w-2xl leading-relaxed text-paper-400">
-        Three of them. Open any one for the long version.
+        Three case studies and two spec builds. Open any one for the long version.
       </p>
     </header>
 
@@ -101,7 +116,8 @@ const samples = [
           >
             <div class="flex items-start justify-between gap-6">
               <div class="min-w-0 space-y-4">
-                <p class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                <p class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide" style="color: var(--project-accent)">
+                  <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--project-accent)]" aria-hidden="true"></span>
                   {p.label} · {p.kind}
                 </p>
                 <h2
@@ -109,13 +125,12 @@ const samples = [
                 >
                   {p.title}
                 </h2>
-                <p class="max-w-xl text-sm leading-relaxed text-paper-400">
+                <p class="max-w-xl text-[0.95rem] leading-relaxed text-paper-300">
                   {p.blurb}
                 </p>
               </div>
 
-              <span class="mt-1 shrink-0 text-paper-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--project-accent)]">
-                <svg class="h-5 w-5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <span class="mt-1 flex shrink-0 items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400 transition-colors duration-300 group-hover:text-[var(--project-accent)]"><span class="hidden sm:inline">Case study</span><svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
                     d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5"
                     stroke="currentColor"
@@ -123,8 +138,7 @@ const samples = [
                     stroke-linecap="round"
                     stroke-linejoin="round"
                   />
-                </svg>
-              </span>
+                </svg></span>
             </div>
 
             {/* Numbers carry the visual weight, so a skimmer gets the point
@@ -132,11 +146,11 @@ const samples = [
             <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-5">
               {p.metrics.map((m) => (
                 <div>
-                  <dd class="font-display text-2xl font-medium tracking-tight text-paper-100 sm:text-3xl">
+                  <dd class="font-display text-xl font-medium tracking-tight text-paper-100 sm:text-2xl">
                     {m.value}
-                    <span class="text-base text-paper-500 sm:text-lg">{m.unit}</span>
+                    <span class="text-sm text-paper-400 sm:text-base">{m.unit}</span>
                   </dd>
-                  <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                  <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400">
                     {m.label}
                   </dt>
                 </div>
@@ -150,11 +164,10 @@ const samples = [
     <div class="space-y-8">
       <header class="space-y-3">
         <h2 class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
-          Sample work
+          Spec builds
         </h2>
         <p class="max-w-2xl text-sm leading-relaxed text-paper-400">
-          Spec builds I pitch to local businesses. Live demos with sample
-          content, one config file away from carrying a real brand.
+          Built to pitch, not commissioned. Live demos with sample content, ready to carry a real brand.
         </p>
       </header>
 
@@ -171,7 +184,8 @@ const samples = [
             >
               <div class="flex items-start justify-between gap-6">
                 <div class="min-w-0 space-y-4">
-                  <p class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                  <p class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide" style="color: var(--project-accent)">
+                    <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--project-accent)]" aria-hidden="true"></span>
                     {p.label} · {p.kind}
                   </p>
                   <h3
@@ -179,14 +193,13 @@ const samples = [
                   >
                     {p.title}
                   </h3>
-                  <p class="max-w-xl text-sm leading-relaxed text-paper-400">
+                  <p class="max-w-xl text-[0.95rem] leading-relaxed text-paper-300">
                     {p.blurb}
                   </p>
                 </div>
 
                 {/* Diagonal arrow: this one leaves the site. */}
-                <span class="mt-1 shrink-0 text-paper-600 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--project-accent)]">
-                  <svg class="h-5 w-5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <span class="mt-1 flex shrink-0 items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400 transition-colors duration-300 group-hover:text-[var(--project-accent)]"><span class="hidden sm:inline">Live demo</span><svg class="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path
                       d="M5 11 11 5m0 0H6.5M11 5v4.5"
                       stroke="currentColor"
@@ -194,18 +207,17 @@ const samples = [
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     />
-                  </svg>
-                </span>
+                  </svg></span>
               </div>
 
               <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-5">
                 {p.metrics.map((m) => (
                   <div>
-                    <dd class="font-display text-2xl font-medium tracking-tight text-paper-100 sm:text-3xl">
+                    <dd class="font-display text-xl font-medium tracking-tight text-paper-100 sm:text-2xl">
                       {m.value}
-                      <span class="text-base text-paper-500 sm:text-lg">{m.unit}</span>
+                      <span class="text-sm text-paper-400 sm:text-base">{m.unit}</span>
                     </dd>
-                    <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+                    <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400">
                       {m.label}
                     </dt>
                   </div>
