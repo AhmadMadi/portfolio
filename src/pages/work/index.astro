@@ -1,17 +1,34 @@
 ---
 import FlowLayout from "../../layouts/FlowLayout.astro";
 
+/* Each project name is set in its subject's own face, so the type is matched
+   optically rather than uniformly: condensed Barlow runs large, wide Poppins
+   runs small. Everything unstated falls back to the shared card scale. */
+const type = (t = {}) => ({
+  size: "2.25rem",
+  weight: 500,
+  leading: "1.1",
+  tracking: "-0.025em",
+  titleSize: "1.25rem",
+  ...t,
+});
+
+/* One list, two kinds of row: case studies open a project window, spec builds
+   are live demos that leave the site. The `action` label is the tell. */
 const projects = [
   {
     href: "/work/washmen",
     slug: "washmen",
+    external: false,
+    action: "Case study",
     font: "'Ubuntu', sans-serif",
+    type: type(),
     accent: "#8f9dff",
     label: "Washmen",
     kind: "Internal platform · Applied AI",
     title: "The system ops runs on",
     blurb:
-      "Six years on the internal platform a logistics company runs on daily. Automation and analytics underneath, a rebuild with no downtime, support calls that summarize themselves, and an agent that migrated the interface screen by screen.",
+      "Six years on one logistics platform — automation underneath, a rebuild with no downtime, and an agent that migrated the interface screen by screen.",
     metrics: [
       { value: "75×", unit: "", label: "faster critical API" },
       { value: "56", unit: "", label: "screens migrated" },
@@ -21,13 +38,16 @@ const projects = [
   {
     href: "/work/simmra",
     slug: "simmra",
+    external: false,
+    action: "Case study",
     font: "'Fraunces', serif",
+    type: type(),
     accent: "#db7b52",
     label: "Simmra",
     kind: "Independent · Mobile app",
     title: "A recipe app for home cooks",
     blurb:
-      "Most people keep recipes in screenshots and open tabs. Simmra puts them in one library you can search, scale, and actually cook from. Designed, built, and shipped solo.",
+      "Most people keep recipes in screenshots and open tabs. This puts them in one library you can search, scale, and actually cook from.",
     metrics: [
       { value: "2", unit: "", label: "platforms" },
       { value: "12", unit: "", label: "languages" },
@@ -37,34 +57,35 @@ const projects = [
   {
     href: "/work/morse-dojo",
     slug: "morse-dojo",
+    external: false,
+    action: "Case study",
     font: "'Chakra Petch', sans-serif",
+    type: type(),
     accent: "#ffb454",
     label: "Morse Dojo",
     kind: "Independent · Web app",
     title: "Morse code, trained by ear",
     blurb:
-      "A training game for the oldest digital mode: full-speed audio from day one, a belt ladder over the Koch method, and a straight key that grades your rhythm. Everything lives in your browser.",
+      "Full-speed audio from day one, a belt ladder over the Koch method, and a straight key that grades your rhythm. Everything runs in the browser.",
     metrics: [
       { value: "40", unit: "", label: "characters by ear" },
       { value: "10", unit: "", label: "belts to climb" },
       { value: "0", unit: "", label: "servers" },
     ],
   },
-];
-
-/* Spec builds pitched to local businesses. External live demos, so they
-   link out rather than to a case-study page. */
-const samples = [
   {
     href: "https://steccolino.vercel.app",
     slug: "steccolino",
+    external: true,
+    action: "Live demo",
     font: "'Playfair Display', serif",
+    type: type(),
     accent: "#e0637f",
     label: "Steccolino",
     kind: "Spec build · Brand site",
     title: "A gelato brand, in two languages",
     blurb:
-      "A bilingual brand site with full right-to-left Arabic, a hand-drawn SVG illustration system, and an occasion-driven WhatsApp enquiry funnel. A fictional brand wearing a production-grade design system.",
+      "A bilingual brand site with full right-to-left Arabic and a hand-drawn tile system. A fictional brand wearing a production-grade design system.",
     metrics: [
       { value: "2", unit: "", label: "languages" },
       { value: "14", unit: "", label: "drawn tiles" },
@@ -74,13 +95,22 @@ const samples = [
   {
     href: "https://detailing.ahmadmadi.dev",
     slug: "detailing",
+    external: true,
+    action: "Live demo",
     font: "'Barlow Condensed', sans-serif",
+    type: type({
+      size: "2.5rem",
+      weight: 600,
+      leading: "1.05",
+      tracking: "0",
+      titleSize: "1.375rem",
+    }),
     accent: "#a9d91f",
     label: "Detail & Drive",
     kind: "Spec build · Mobile detailing",
     title: "A detailing van, booked over WhatsApp",
     blurb:
-      "A one-page site with a single job: turn a visitor into a pre-filled WhatsApp booking. White-label underneath, so rebranding for a new client is one config file.",
+      "One page with one job: turn a visitor into a pre-filled WhatsApp booking. White-label underneath, so a new client is one config file.",
     metrics: [
       { value: "30", unit: "s", label: "to build a booking" },
       { value: "1", unit: "", label: "file to rebrand" },
@@ -90,13 +120,16 @@ const samples = [
   {
     href: "https://smash-and-oak.vercel.app",
     slug: "smash-and-oak",
+    external: true,
+    action: "Live demo",
     font: "'Poppins', sans-serif",
+    type: type({ size: "1.875rem", leading: "1.15", titleSize: "1.1875rem" }),
     accent: "#f4661b",
     label: "Smash & Oak",
     kind: "Spec build · Burger counter",
     title: "A smash burger, stacked to order",
     blurb:
-      "A burger counter where the menu is the product. Every topping redraws a generated SVG stack that leans when you overload it, running totals follow along, and the order prints as a kitchen ticket.",
+      "Every topping redraws a generated stack that leans when you overload it, and the finished order prints as a kitchen ticket.",
     metrics: [
       { value: "37", unit: "", label: "build options" },
       { value: "6", unit: "", label: "presets to remix" },
@@ -117,54 +150,61 @@ const samples = [
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Chakra+Petch:wght@500;600&family=Barlow+Condensed:wght@500;600&family=Playfair+Display:wght@500;600&family=Poppins:wght@500;600&display=swap"
   />
-  <section class="space-y-14">
-    <header class="space-y-4">
+  <section>
+    <header class="flex flex-col items-start gap-4">
       <p class="eyebrow">02 · Work</p>
       <h1
         class="font-display text-[2.75rem] font-medium leading-[1.05] tracking-tight text-paper-100 sm:text-5xl"
       >
         Selected work
       </h1>
-      <p class="max-w-2xl leading-relaxed text-paper-400">
-        Three case studies and three spec builds. Open any one for the long version.
+      <p class="max-w-xl text-[1.05rem] leading-relaxed text-pretty text-paper-400">
+        Numbers first. Open any one for the long version.
+      </p>
+      <p class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+        3 case studies · 3 spec builds
       </p>
     </header>
 
-    <div class="divide-y divide-ink-800 border-y border-ink-800">
+    <div class="mt-14 border-b border-ink-800">
       {
         projects.map((p) => (
           <a
             href={p.href}
             data-card-slug={p.slug}
             style={`--project-accent: ${p.accent}`}
-            class="group block py-12"
+            class="group block border-t border-ink-800 py-10"
+            {...(p.external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
-            <div class="flex items-start justify-between gap-6">
-              <div class="min-w-0 space-y-4">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6">
+              <div>
                 <p class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide" style="color: var(--project-accent)">
                   <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--project-accent)]" aria-hidden="true"></span>
                   {p.kind}
                 </p>
                 <h2
-                  class="text-3xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-4xl"
-                  style={`font-family: ${p.font}`}
+                  class="mt-4 text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100"
+                  style={`font-family: ${p.font}; font-size: ${p.type.size}; font-weight: ${p.type.weight}; line-height: ${p.type.leading}; letter-spacing: ${p.type.tracking}`}
                 >
                   {p.label}
                 </h2>
                 <p
-                  class="text-lg leading-snug text-paper-200 sm:text-xl"
-                  style={`font-family: ${p.font}`}
+                  class="mt-2 leading-snug text-paper-200"
+                  style={`font-family: ${p.font}; font-size: ${p.type.titleSize}`}
                 >
                   {p.title}
                 </p>
-                <p class="max-w-xl text-[0.95rem] leading-relaxed text-paper-300">
-                  {p.blurb}
-                </p>
               </div>
 
-              <span class="mt-1 flex shrink-0 items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400 transition-colors duration-300 group-hover:text-[var(--project-accent)]"><span class="hidden sm:inline">Case study</span><svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              {/* Straight arrow stays on the site; the diagonal one leaves it. */}
+              <span class="mt-1 inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-wide text-paper-500 transition-colors duration-300 group-hover:text-[var(--project-accent)]">{p.action}<svg
+                  class={`h-4 w-4 transition-transform duration-300 ${p.external ? "group-hover:-translate-y-1 group-hover:translate-x-1" : "group-hover:translate-x-1"}`}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
                   <path
-                    d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5"
+                    d={p.external ? "M5 11 11 5m0 0H6.5M11 5v4.5" : "M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5"}
                     stroke="currentColor"
                     stroke-width="1.5"
                     stroke-linecap="round"
@@ -174,98 +214,32 @@ const samples = [
             </div>
 
             {/* Numbers carry the visual weight, so a skimmer gets the point
-                without opening the detail page. */}
-            <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-5">
-              {p.metrics.map((m) => (
-                <div>
-                  <dd class="font-display text-xl font-medium tracking-tight text-paper-100 sm:text-2xl">
+                without opening the detail page. Hairlines between the columns
+                do the separating — no boxes. */}
+            <dl class="mt-8 grid grid-cols-3">
+              {p.metrics.map((m, i) => (
+                <div class={i > 0 ? "border-l border-ink-800 pl-4 sm:pl-6" : ""}>
+                  <dd class="font-display text-[clamp(1.5rem,6vw,2.5rem)] font-medium leading-none tracking-tight text-paper-100">
                     {m.value}
-                    <span class="text-sm text-paper-400 sm:text-base">{m.unit}</span>
+                    <span class="text-[0.45em] text-paper-500">{m.unit}</span>
                   </dd>
-                  <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400">
+                  <dt class="mt-2.5 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
                     {m.label}
                   </dt>
                 </div>
               ))}
             </dl>
+
+            <p class="mt-6 max-w-2xl text-[0.95rem] leading-relaxed text-pretty text-paper-400">
+              {p.blurb}
+            </p>
           </a>
         ))
       }
     </div>
 
-    <div class="space-y-8">
-      <header class="space-y-3">
-        <h2 class="font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
-          Spec builds
-        </h2>
-        <p class="max-w-2xl text-sm leading-relaxed text-paper-400">
-          Built to pitch, not commissioned. Live demos with sample content, ready to carry a real brand.
-        </p>
-      </header>
-
-      <div class="divide-y divide-ink-800 border-y border-ink-800">
-        {
-          samples.map((p) => (
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noreferrer"
-              data-card-slug={p.slug}
-              style={`--project-accent: ${p.accent}`}
-              class="group block py-12"
-            >
-              <div class="flex items-start justify-between gap-6">
-                <div class="min-w-0 space-y-4">
-                  <p class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide" style="color: var(--project-accent)">
-                    <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--project-accent)]" aria-hidden="true"></span>
-                    {p.kind}
-                  </p>
-                  <h3
-                    class="text-3xl font-medium tracking-tight text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100 sm:text-4xl"
-                    style={`font-family: ${p.font}`}
-                  >
-                    {p.label}
-                  </h3>
-                  <p
-                    class="text-lg leading-snug text-paper-200 sm:text-xl"
-                    style={`font-family: ${p.font}`}
-                  >
-                    {p.title}
-                  </p>
-                  <p class="max-w-xl text-[0.95rem] leading-relaxed text-paper-300">
-                    {p.blurb}
-                  </p>
-                </div>
-
-                {/* Diagonal arrow: this one leaves the site. */}
-                <span class="mt-1 flex shrink-0 items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400 transition-colors duration-300 group-hover:text-[var(--project-accent)]"><span class="hidden sm:inline">Live demo</span><svg class="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M5 11 11 5m0 0H6.5M11 5v4.5"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg></span>
-              </div>
-
-              <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-5">
-                {p.metrics.map((m) => (
-                  <div>
-                    <dd class="font-display text-xl font-medium tracking-tight text-paper-100 sm:text-2xl">
-                      {m.value}
-                      <span class="text-sm text-paper-400 sm:text-base">{m.unit}</span>
-                    </dd>
-                    <dt class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-400">
-                      {m.label}
-                    </dt>
-                  </div>
-                ))}
-              </dl>
-            </a>
-          ))
-        }
-      </div>
-    </div>
+    <p class="mt-8 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+      Spec builds are built to pitch, not commissioned · Live demos with sample content
+    </p>
   </section>
 </FlowLayout>
