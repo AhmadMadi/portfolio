@@ -3,13 +3,16 @@ import FlowLayout from "../../layouts/FlowLayout.astro";
 
 /* Each project name is set in its subject's own face, so the type is matched
    optically rather than uniformly: condensed Barlow runs large, wide Poppins
-   runs small. Everything unstated falls back to the shared card scale. */
+   runs small. Everything unstated falls back to the shared card scale.
+   `titleFont` is for brands whose display face has no lowercase — the tagline
+   drops to the brand's own text face rather than shouting in caps. */
 const type = (t = {}) => ({
   size: "2.25rem",
   weight: 500,
   leading: "1.1",
   tracking: "-0.025em",
   titleSize: "1.25rem",
+  titleFont: null,
   ...t,
 });
 
@@ -136,6 +139,34 @@ const projects = [
       { value: "0", unit: "", label: "images in the builder" },
     ],
   },
+  {
+    href: "https://jamr-demo.vercel.app",
+    slug: "jamr",
+    external: true,
+    action: "Live demo",
+    /* Cinzel is a Roman capitalis — no true lowercase — so the name wears it
+       with the brand's own display tracking and the tagline drops to Jost,
+       exactly how the page itself pairs the two. */
+    font: "'Cinzel', serif",
+    type: type({
+      size: "2rem",
+      leading: "1.15",
+      tracking: "0.12em",
+      titleFont: "'Jost', sans-serif",
+      titleSize: "1.25rem",
+    }),
+    accent: "#c9a97c",
+    label: "Jamr",
+    kind: "Spec build · Charcoal grill",
+    title: "A charcoal grill, mapped by its heat",
+    blurb:
+      "Seven cuts plotted along a live heat gradient, from the flare to banked embers. Every dish carries its Arabic name, and every button is a phone call.",
+    metrics: [
+      { value: "7", unit: "", label: "cuts on the grill bed" },
+      { value: "5", unit: "h", label: "over banked embers" },
+      { value: "3", unit: "", label: "private rooms" },
+    ],
+  },
 ];
 ---
 
@@ -148,7 +179,7 @@ const projects = [
 >
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Chakra+Petch:wght@500;600&family=Barlow+Condensed:wght@500;600&family=Playfair+Display:wght@500;600&family=Poppins:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Chakra+Petch:wght@500;600&family=Barlow+Condensed:wght@500;600&family=Playfair+Display:wght@500;600&family=Poppins:wght@500;600&family=Cinzel:wght@500&family=Jost:wght@400&display=swap"
   />
   <section>
     <header class="flex flex-col items-start gap-4">
@@ -162,7 +193,7 @@ const projects = [
         Numbers first. Open any one for the long version.
       </p>
       <p class="mt-1 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
-        3 case studies · 3 spec builds
+        3 case studies · 4 spec builds
       </p>
     </header>
 
@@ -190,7 +221,7 @@ const projects = [
                 </h2>
                 <p
                   class="mt-2 leading-snug text-paper-200"
-                  style={`font-family: ${p.font}; font-size: ${p.type.titleSize}`}
+                  style={`font-family: ${p.type.titleFont ?? p.font}; font-size: ${p.type.titleSize}`}
                 >
                   {p.title}
                 </p>
