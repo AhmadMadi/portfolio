@@ -1,0 +1,76 @@
+---
+/* One ruled row from the Work list. Lifted out of the page unchanged so the
+   case studies and the spec builds render from the same markup instead of two
+   copies drifting apart. Purely structural — the card itself is untouched. */
+const { project: p, headingLevel = 2 } = Astro.props;
+
+/* Case studies sit directly under the page h1; spec builds sit under their own
+   section h2. The card name follows, so the outline never skips a level. */
+const Name = `h${headingLevel}`;
+---
+
+<a
+  href={p.href}
+  data-card-slug={p.slug}
+  style={`--project-accent: ${p.accent}`}
+  class="group block border-t border-ink-800 py-10"
+  {...(p.external ? { target: "_blank", rel: "noreferrer" } : {})}
+>
+  <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6">
+    <div>
+      <p class="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wide" style="color: var(--project-accent)">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--project-accent)]" aria-hidden="true"></span>
+        {p.kind}
+      </p>
+      <Name
+        class="mt-4 text-[var(--project-accent)] transition-colors duration-300 group-hover:text-paper-100"
+        style={`font-family: ${p.font}; font-size: ${p.type.size}; font-weight: ${p.type.weight}; line-height: ${p.type.leading}; letter-spacing: ${p.type.tracking}`}
+      >
+        {p.label}
+      </Name>
+      <p
+        class="mt-2 leading-snug text-paper-200"
+        style={`font-family: ${p.type.titleFont ?? p.font}; font-size: ${p.type.titleSize}`}
+      >
+        {p.title}
+      </p>
+    </div>
+
+    {/* Straight arrow stays on the site; the diagonal one leaves it. */}
+    <span class="mt-1 inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-wide text-paper-500 transition-colors duration-300 group-hover:text-[var(--project-accent)]">{p.action}<svg
+        class={`h-4 w-4 transition-transform duration-300 ${p.external ? "group-hover:-translate-y-1 group-hover:translate-x-1" : "group-hover:translate-x-1"}`}
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d={p.external ? "M5 11 11 5m0 0H6.5M11 5v4.5" : "M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5"}
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg></span>
+  </div>
+
+  {/* Numbers carry the visual weight, so a skimmer gets the point
+      without opening the detail page. Hairlines between the columns
+      do the separating — no boxes. */}
+  <dl class="mt-8 grid grid-cols-3">
+    {p.metrics.map((m, i) => (
+      <div class={i > 0 ? "border-l border-ink-800 pl-4 sm:pl-6" : ""}>
+        <dd class="font-display text-[clamp(1.5rem,6vw,2.5rem)] font-medium leading-none tracking-tight text-paper-100">
+          {m.value}
+          <span class="text-[0.45em] text-paper-500">{m.unit}</span>
+        </dd>
+        <dt class="mt-2.5 font-mono text-[0.7rem] uppercase tracking-wide text-paper-600">
+          {m.label}
+        </dt>
+      </div>
+    ))}
+  </dl>
+
+  <p class="mt-6 max-w-2xl text-[0.95rem] leading-relaxed text-pretty text-paper-400">
+    {p.blurb}
+  </p>
+</a>
