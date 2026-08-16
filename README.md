@@ -35,7 +35,7 @@ src/
   styles/
     global.css
 public/
-  resume.pdf
+  ahmad-madi-cv.pdf
 
 ## Development
 
@@ -70,7 +70,7 @@ Typical Cloudflare Pages settings:
 ## Customization
 
 - Update page content inside src/pages
-- Replace public/resume.pdf with your own resume
+- Replace public/ahmad-madi-cv.pdf with your own CV
 - Adjust layout and navigation in src/layouts/FlowLayout.astro
 
 ## License
