@@ -13,7 +13,11 @@
     "check": "npm run check:contrast && npm run check:flow && npm run check:audit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/vercel": "^8.2.11",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "astro": "^5.16.5"
   },
   "devDependencies": {
