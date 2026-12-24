@@ -67,6 +67,7 @@ export type LogEntry = {
   answerChars: number;
   inputTokens?: number;
   cachedTokens?: number;
+  cacheWriteTokens?: number;
   outputTokens?: number;
   stop?: string | null;
   page?: string;
