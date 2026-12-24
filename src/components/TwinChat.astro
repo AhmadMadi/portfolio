@@ -347,9 +347,25 @@ const starters = [
 
   @media (max-width: 640px) {
     .twin { right: 0.75rem; bottom: 4.75rem; }
-    .twin-term { width: calc(100vw - 1.5rem); height: min(32rem, calc(100dvh - 10rem)); }
+    /* Full screen on phones: nothing to browse beside it, so give it the whole viewport. */
+    .twin-term {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      border: 0;
+      border-radius: 0;
+      background: #08080a;
+      box-shadow: none;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      transform-origin: bottom center;
+    }
+    .twin-bar { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .twin-close { width: 2.75rem; height: 2.75rem; color: var(--color-paper-200); background: var(--color-ink-850); }
+    .twin-close svg { width: 1.15rem; height: 1.15rem; }
     .twin-input { font-size: 1rem; } /* under 16px, iOS zooms the page on focus */
   }
+  :global(html.twin-lock), :global(html.twin-lock body) { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) {
     .twin-caret, .twin.is-thinking .twin-status i, .twin-log :global(.ln.in) { animation: none !important; }
   }
@@ -390,6 +406,9 @@ const starters = [
   const statusEl = root.querySelector<HTMLElement>("[data-twin-status]")!;
   const statusText = statusEl.querySelector<HTMLElement>("span")!;
   const offlineNote = root.querySelector<HTMLElement>("[data-twin-offline]")!;
+  const fullScreen = () => window.matchMedia("(max-width: 640px)").matches;
+  // Lock page scroll behind the full-screen chat on phones.
+  const syncLock = () => document.documentElement.classList.toggle("twin-lock", open && fullScreen());
   const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const intro = [...log.children];
 
@@ -500,6 +519,7 @@ const starters = [
   function setOpen(next: boolean, opts: { bubble?: boolean; focus?: boolean; instant?: boolean } = {}) {
     if (next === open) return;
     open = next;
+    syncLock();
     toggle.setAttribute("aria-expanded", String(next));
     hideBubble(true);
     anim?.cancel();
@@ -513,13 +533,11 @@ const starters = [
       if (opts.focus !== false && canHover() && !input.disabled) input.focus({ preventScroll: true });
       if (health !== "online") checkHealth();
       if (!still) {
-        anim = panel.animate(
-          [
-            { opacity: 0, transform: "translateY(12px) scale(0.6)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 320, easing: EASE_OUT },
-        );
+        const from = fullScreen() ? "translateY(24px)" : "translateY(12px) scale(0.6)";
+        anim = panel.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], {
+          duration: fullScreen() ? 260 : 320,
+          easing: EASE_OUT,
+        });
       }
     } else {
       const done = () => {
@@ -536,13 +554,11 @@ const starters = [
       };
       if (still) done();
       else {
-        anim = panel.animate(
-          [
-            { opacity: 1, transform: "none" },
-            { opacity: 0, transform: "translateY(12px) scale(0.6)" },
-          ],
-          { duration: 200, easing: EASE_IN },
-        );
+        const to = fullScreen() ? "translateY(24px)" : "translateY(12px) scale(0.6)";
+        anim = panel.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: to }], {
+          duration: 200,
+          easing: EASE_IN,
+        });
         anim.onfinish = done;
       }
     }
@@ -610,7 +626,7 @@ const starters = [
   panel.addEventListener("focusin", () => (activeMs = 0));
 
   window.setInterval(() => {
-    if (!open || busy || document.hidden) return;
+    if (!open || busy || document.hidden || fullScreen()) return; // full screen on phones: no auto-collapse
     if (input.value.trim()) return; // mid-typing
     if (Date.now() - lastOutsideActivity < ACTIVE_WINDOW_MS) {
       activeMs += TICK_MS;
@@ -816,6 +832,8 @@ const starters = [
     else window.addEventListener("load", go, { once: true });
   }
 
+  window.addEventListener("resize", syncLock, { passive: true });
+  document.addEventListener("astro:after-swap", syncLock); // the router rewrites <html> attributes
   // ---- boot ----
   const wasOpen = load();
   renderAll();
