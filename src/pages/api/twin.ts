@@ -101,12 +101,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         const final = await run.finalMessage();
         if (final.stop_reason === "refusal" && answerChars === 0) send(MSG.refusal);
         else if (answerChars === 0) send(MSG.error);
+        console.info(`[twin] usage in=${final.usage.input_tokens} cache_read=${final.usage.cache_read_input_tokens ?? 0} cache_write=${final.usage.cache_creation_input_tokens ?? 0} out=${final.usage.output_tokens}`);
         await logQuestion({
           at: new Date().toISOString(),
           question,
           answerChars,
           inputTokens: final.usage.input_tokens,
           cachedTokens: final.usage.cache_read_input_tokens ?? 0,
+          cacheWriteTokens: final.usage.cache_creation_input_tokens ?? 0,
           outputTokens: final.usage.output_tokens,
           stop: final.stop_reason,
           page,
