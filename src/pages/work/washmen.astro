@@ -43,7 +43,7 @@ const chapters = [
     title: "A factory for the migration",
     stack: "Claude Code · Playwright · shadcn/ui · Tailwind",
     body: [
-      "The dashboard was carrying four UI stacks at once. Migrating it by hand would have taken most of a year, so I built the thing that does the migrating instead — a work queue, a written playbook the agent follows screen by screen, and around fifteen mechanical gates it has to get green before anything ships.",
+      "The dashboard was carrying multiple UI stacks at once. Migrating it by hand would have taken most of a year, so I built the thing that does the migrating instead — a work queue, a written playbook the agent follows screen by screen, and around fifteen mechanical gates it has to get green before anything ships.",
       "The gates are the whole idea. Accessibility, visual hierarchy, scroll and overflow behavior, conformance against the design prototype, and a scope check that fails the run outright if it touched a file it had no business touching. An agent that can't prove it stayed inside the lines doesn't get to open a pull request.",
       "It never merges its own work — every screen goes to a human for visual review, the diff stays additive, and rolling back is a one-line route change. That's what made it something the team would accept rather than something they'd have to trust.",
       "56 screens have gone through it. Work that used to take days a screen now takes under an hour, and because every run writes what it learned back into the playbook, the later screens came through review without an escaped UI bug.",
@@ -69,14 +69,14 @@ const chapters = [
       </h1>
 
       <p class="max-w-2xl text-[1.05rem] leading-relaxed text-paper-200">
-        Since 2019, one internal platform: the automation and services
+        From 2019 to 2026, one internal platform: the automation and services
         underneath it, the rebuild on top, the AI that reads its support
         conversations, and the agent that migrated its interface out from under
-        four competing UI stacks.
+        multiple competing UI stacks.
       </p>
 
       <p class="max-w-2xl leading-relaxed text-paper-500">
-        I'm a Senior Software Engineer at Washmen, working remotely. The
+        I was a Senior Software Engineer at Washmen, working remotely. The
         dashboard isn't public — this is the part I can talk about.
       </p>
     </header>

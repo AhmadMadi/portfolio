@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import BaseHead from "../components/BaseHead.astro";
+import TwinChat from "../components/TwinChat.astro";
 import { ClientRouter } from "astro:transitions";
 
 const { title, step, total, backHref, nextHref } = Astro.props;
@@ -256,5 +257,6 @@ const pct = total ? Math.round((step / total) * 100) : 0;
     }
   });
 </script>
+    <TwinChat />
   </body>
 </html>
